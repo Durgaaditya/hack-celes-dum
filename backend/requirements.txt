@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+python-multipart
+pillow
+pydantic-settings
+geoalchemy2
+shapely
+scikit-learn
+alembic
+httpx
+groq

@@ -1,0 +1,30 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables
+.env
+
+# Node.js dependencies
+frontend/node_modules/
+backend/node_modules/
+node_modules/
+
+# Build / dist files
+dist/
+build/
+
+# Alembic migration cache
+alembic/__pycache__/
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+
+# Static/uploads (optional if these are user uploads, not code)
+static/uploads/
