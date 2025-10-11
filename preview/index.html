@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Civic Guardian – Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="logo">🛡️ Civic Guardian</div>
+      <button class="btn btn-primary" id="loginBtn">Login</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="home">Home</button>
+      <button class="tab" data-tab="map">Map</button>
+      <button class="fab" data-tab="report">＋ Report</button>
+      <button class="tab" data-tab="tickets">My Tickets</button>
+      <button class="tab" data-tab="admin">Admin</button>
+    </nav>
+
+    <main class="content">
+      <section class="screen" id="home">
+        <h1>Nearby Issues</h1>
+        <div id="issueList" class="card-list"></div>
+      </section>
+
+      <section class="screen hidden" id="map">
+        <h1>City Map</h1>
+        <div class="map-placeholder">Map preview (clusters)</div>
+        <div class="filters">
+          <select id="filterCategory"></select>
+          <select id="filterStatus">
+            <option value="">All Status</option>
+            <option>received</option>
+            <option>assigned</option>
+            <option>in_progress</option>
+            <option>resolved</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="screen hidden" id="report">
+        <h1>Report an Issue</h1>
+        <form id="reportForm" class="form">
+          <label>Category
+            <select id="category"></select>
+          </label>
+          <label>Description
+            <textarea id="description" placeholder="Describe the issue..."></textarea>
+          </label>
+          <div class="row">
+            <label class="half">Photo/Video
+              <input type="file" id="media" accept="image/*,video/*" />
+            </label>
+            <label class="half">Location
+              <input type="text" id="location" placeholder="Auto-fetched" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary full">Submit</button>
+        </form>
+      </section>
+
+      <section class="screen hidden" id="tickets">
+        <h1>My Tickets</h1>
+        <div id="myTickets" class="card-list"></div>
+      </section>
+
+      <section class="screen hidden" id="admin">
+        <h1>Admin Dashboard</h1>
+        <div id="adminGrid" class="grid"></div>
+      </section>
+
+      <dialog id="ticketDialog">
+        <div class="dialog-content">
+          <h3 id="ticketTitle">Ticket</h3>
+          <div id="ticketTimeline" class="timeline"></div>
+          <div class="dialog-actions">
+            <button class="btn" id="closeDialog">Close</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
+  </div>
+
+  <script src="mockData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
